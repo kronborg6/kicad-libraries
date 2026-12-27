@@ -42,10 +42,9 @@ that its pin numbers match the footprint's pad numbers.
 The little crown on the front silkscreen (`F.SilkS`) is my signature.
 Feel free to keep it or remove it. You never need to put it on your PCB.
 
-To remove it from the ESP32-C6 SuperMini, open the footprint in KiCad's
-Footprint Editor and zoom in above pad 10, to the left of the USB-C outline.
-Drag a selection box from left to right around the whole crown. Check that
-only the crown pieces are selected, press **Delete**, then save your copy.
+To remove it, open the ESP32-C6 SuperMini footprint in KiCad's Footprint
+Editor. Click the crown above pad 10 to select the entire `Kronborg_Logo`
+group, press **Delete**, then save your copy.
 
 ## Found a difference?
 
