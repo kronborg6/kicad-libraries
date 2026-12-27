@@ -37,6 +37,16 @@ that its pin numbers match the footprint's pad numbers.
 4. Add the existing library folder named `Custom_Modules.pretty`. Keep the nickname `Custom_Modules`.
 5. In the footprint chooser, search for `Custom_Modules:ESP32-C6_SuperMini`.
 
+## Optional crown logo
+
+The little crown on the front silkscreen (`F.SilkS`) is my signature.
+Feel free to keep it or remove it. You never need to put it on your PCB.
+
+To remove it from the ESP32-C6 SuperMini, open the footprint in KiCad's
+Footprint Editor and zoom in above pad 10, to the left of the USB-C outline.
+Drag a selection box from left to right around the whole crown. Check that
+only the crown pieces are selected, press **Delete**, then save your copy.
+
 ## Found a difference?
 
 Please open an issue with a link to your board and a photo or measurement
