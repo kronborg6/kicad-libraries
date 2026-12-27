@@ -4,13 +4,27 @@ I'm learning KiCad and PCB design. When I can't find a footprint or symbol
 for a part I bought, I try making one myself. I'm sharing those files here
 so the next person has a starting point.
 
+## Install in KiCad 10
+
+1. Open **Plugin and Content Manager** in the KiCad project manager.
+2. Click **Manage** and then **+** to add this repository URL.
+
+   `https://github.com/kronborg6/kicad-libraries/releases/latest/download/repository.json`
+
+3. Save, select **Kronborg KiCad Libraries** in the repository list, then open **Libraries**.
+4. Click **Install** and **Apply Pending Changes**. Search for `ESP32-C6_SuperMini` in the footprint chooser.
+
+For a one-time install, download the [package ZIP](https://github.com/kronborg6/kicad-libraries/releases/latest/download/kronborg-kicad-libraries.zip)
+and choose **Install from File** in the same window. Leave the ZIP compressed.
+The package currently includes footprints only.
+
 ## ESP32-C6 SuperMini
 
 [Where I bought mine - Ardustore, ESP32-C6 Zigbee WiFi6 Udviklingsboard](https://ardustore.dk/produkt/esp32-c6-zigbee-wifi6-udviklingsboard)
 
 | KiCad 10 file | Status |
 | --- | --- |
-| [Footprint](Custom_Modules.pretty/ESP32-C6_SuperMini.kicad_mod) | Draft. Physical fit unconfirmed. |
+| [Footprint](Kronborg_Modules.pretty/ESP32-C6_SuperMini.kicad_mod) | Draft. Physical fit unconfirmed. |
 | [Schematic symbol](Symbol/ESP32-C6_SuperMini.kicad_sym) | Unfinished. It has no pins yet. |
 
 ### Does yours match?
@@ -29,13 +43,13 @@ up. Check the USB connector orientation and compare each pin label with
 your board, especially 5V, 3V3 and GND. If you use your own symbol, check
 that its pin numbers match the footprint's pad numbers.
 
-### Add the footprint in KiCad 10
+### Manual installation from source (alternative to PCM)
 
 1. Download and extract this repository, or clone it.
 2. Open **Preferences > Manage Footprint Libraries** in the PCB Editor.
 3. Choose **Project Specific Libraries** for one project or **Global Libraries** for all projects.
-4. Add the existing library folder named `Custom_Modules.pretty`. Keep the nickname `Custom_Modules`.
-5. In the footprint chooser, search for `Custom_Modules:ESP32-C6_SuperMini`.
+4. Add the existing library folder named `Kronborg_Modules.pretty`. Keep the nickname `Kronborg_Modules`.
+5. In the footprint chooser, search for `Kronborg_Modules:ESP32-C6_SuperMini`.
 
 ## Optional crown logo
 

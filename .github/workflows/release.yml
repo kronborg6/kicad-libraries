@@ -1,0 +1,21 @@
+name: Publish KiCad library
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 build_pcm.py "$GITHUB_REF_NAME"
+      - name: Publish package and PCM index together
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --title "Kronborg KiCad Libraries $GITHUB_REF_NAME" \
+            dist/repository.json dist/packages.json dist/resources.zip dist/kronborg-kicad-libraries.zip

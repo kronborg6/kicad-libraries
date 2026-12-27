@@ -1,0 +1,11 @@
+{
+  "name": "Kronborg KiCad Libraries",
+  "description": "Custom footprints for development boards, starting with the ESP32-C6 SuperMini.",
+  "description_full": "Draft ESP32-C6 SuperMini footprint for KiCad 10. Check dimensions and pin numbering before fabrication. See the project page for the original board listing and license exception for electronic designs.",
+  "identifier": "com.github.kronborg6.kicad-libraries",
+  "type": "library",
+  "author": {"name": "kronborg6", "contact": {"github": "https://github.com/kronborg6"}},
+  "license": "CC-BY-SA-4.0",
+  "resources": {"Homepage": "https://github.com/kronborg6/kicad-libraries"},
+  "tags": ["esp32", "footprints", "kronborg"]
+}
