@@ -32,7 +32,13 @@ def resource(path):
     return dict(url=base + path.name, sha256=digest(path), update_timestamp=stamp)
 
 
-# Only ship reviewed libraries. The unfinished symbol stays out of the ZIP.
+# Keep the source nickname for manual installs. PCM adds its default prefix.
+symbol = root / "Symbol/Kronborg_Modules.kicad_sym"
+source = symbol.read_text(encoding="utf-8")
+link = 'Kronborg_Modules:ESP32-C6_SuperMini'
+if source.count(f'(property "Footprint" "{link}"') != 1:
+    sys.exit("Check SuperMini symbol footprint assignment")
+packaged = source.replace(f'"{link}"', f'"PCM_{link}"')
 files = sorted(root.glob("Kronborg_Modules.pretty/*.kicad_mod"))
 if not files:
     sys.exit("Missing footprint library")
@@ -42,6 +48,7 @@ with ZipFile(archive, "w", ZIP_DEFLATED) as z:
     z.writestr("metadata.json", encode(meta))
     z.write(icon, "resources/icon.png")
     z.write(root / "LICENSE", "resources/LICENSE")
+    z.writestr("symbols/" + symbol.name, packaged.encode("utf-8"))
     for path in files:
         z.write(path, "footprints/" + path.relative_to(root).as_posix())
     size = sum(item.file_size for item in z.infolist())

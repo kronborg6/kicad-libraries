@@ -12,11 +12,15 @@ so the next person has a starting point.
    `https://github.com/kronborg6/kicad-libraries/releases/latest/download/repository.json`
 
 3. Save, select **Kronborg KiCad Libraries** in the repository list, then open **Libraries**.
-4. Click **Install** and **Apply Pending Changes**. Search for `ESP32-C6_SuperMini` in the footprint chooser.
+4. Click **Install** (or **Update** for an existing installation) and **Apply Pending Changes**.
+5. In the Schematic Editor, press **A**, search for `ESP32-C6_SuperMini` and place the symbol from `PCM_Kronborg_Modules`.
+
+The symbol points to `PCM_Kronborg_Modules:ESP32-C6_SuperMini`. If you changed
+KiCad's default PCM prefix, select the footprint under your own library nickname.
 
 For a one-time install, download the [package ZIP](https://github.com/kronborg6/kicad-libraries/releases/latest/download/kronborg-kicad-libraries.zip)
 and choose **Install from File** in the same window. Leave the ZIP compressed.
-The package currently includes footprints only.
+Version 0.2.0 includes both the symbol and footprint.
 
 ## ESP32-C6 SuperMini
 
@@ -25,7 +29,15 @@ The package currently includes footprints only.
 | KiCad 10 file | Status |
 | --- | --- |
 | [Footprint](Kronborg_Modules.pretty/ESP32-C6_SuperMini.kicad_mod) | Draft. Physical fit unconfirmed. |
-| [Schematic symbol](Symbol/ESP32-C6_SuperMini.kicad_sym) | Unfinished. It has no pins yet. |
+| [Schematic symbol](Symbol/Kronborg_Modules.kicad_sym) | 20 pins, numbered to match the footprint. |
+
+### What I tested
+
+With USB-C power, I used 3V3 (pin 13) and GND (pin 12) to power three small
+LEDs. That test does not establish a current rating. The symbol treats 5V
+(pin 11) as a power input, but I have not verified external power through
+that pin or whether it can be used alongside USB. Check your board's power
+circuit before connecting an external supply.
 
 ### Does yours match?
 
@@ -49,7 +61,7 @@ that its pin numbers match the footprint's pad numbers.
 2. Open **Preferences > Manage Footprint Libraries** in the PCB Editor.
 3. Choose **Project Specific Libraries** for one project or **Global Libraries** for all projects.
 4. Add the existing library folder named `Kronborg_Modules.pretty`. Keep the nickname `Kronborg_Modules`.
-5. In the footprint chooser, search for `Kronborg_Modules:ESP32-C6_SuperMini`.
+5. In **Preferences > Manage Symbol Libraries** in the Schematic Editor, add `Symbol/Kronborg_Modules.kicad_sym` with the same nickname.
 
 ## Optional crown logo
 
