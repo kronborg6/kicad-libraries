@@ -1,11 +1,51 @@
-# Custom KiCad libraries
+# KiCad libraries
+
+I'm learning KiCad and PCB design. When I can't find a footprint or symbol
+for a part I bought, I try making one myself. I'm sharing those files here
+so the next person has a starting point.
 
 ## ESP32-C6 SuperMini
 
-In KiCad 10, open Preferences > Manage Footprint Libraries and add the
-Custom_Modules.pretty directory. Use Custom_Modules as the nickname.
-Select Custom_Modules:ESP32-C6_SuperMini in the footprint chooser.
+[Where I bought mine - Ardustore, ESP32-C6 Zigbee WiFi6 Udviklingsboard](https://ardustore.dk/produkt/esp32-c6-zigbee-wifi6-udviklingsboard)
 
-Check dimensions and pad numbering against your module before fabrication.
+| KiCad 10 file | Status |
+| --- | --- |
+| [Footprint](Custom_Modules.pretty/ESP32-C6_SuperMini.kicad_mod) | Draft. Physical fit unconfirmed. |
+| [Schematic symbol](Symbol/ESP32-C6_SuperMini.kicad_sym) | Unfinished. It has no pins yet. |
 
-The symbol in Symbol/ is a work in progress. It has no pins yet.
+### Does yours match?
+
+Sellers can use the same name for different boards, and a listing can
+change over time. Here is what I drew in the footprint.
+
+- Two rows of 10 through-hole pads
+- 2.54 mm between adjacent pad centers in each row
+- 15.24 mm between row centers
+- Square pad marking pin 1
+
+Before ordering a PCB, print the footprint at 100% scale with "fit to page"
+turned off. Lay your module on the printout and check that both rows line
+up. Check the USB connector orientation and compare each pin label with
+your board, especially 5V, 3V3 and GND. If you use your own symbol, check
+that its pin numbers match the footprint's pad numbers.
+
+### Add the footprint in KiCad 10
+
+1. Download and extract this repository, or clone it.
+2. Open **Preferences > Manage Footprint Libraries** in the PCB Editor.
+3. Choose **Project Specific Libraries** for one project or **Global Libraries** for all projects.
+4. Add the existing library folder named `Custom_Modules.pretty`. Keep the nickname `Custom_Modules`.
+5. In the footprint chooser, search for `Custom_Modules:ESP32-C6_SuperMini`.
+
+## Found a difference?
+
+Please open an issue with a link to your board and a photo or measurement
+showing what differs. That helps me tell a mistake from a different revision.
+Corrections are welcome, and I'd love to hear if a part fits your board too.
+
+## License
+
+You can use these parts in personal, private and commercial designs without
+publishing your project or crediting me on your PCB. If you share the library
+files themselves, keep the credit and license, and mark any changes.
+See the [license and design exception](LICENSE) for details.
